@@ -1,0 +1,133 @@
+@prefix ooty: <https://ooty-rasoi.example.org/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ooty:EX-03 a ooty:DeliveryExecutive ;
+    ooty:driverAge 19 .
+
+ooty:EX-04 a ooty:RejectedExecutive ;
+    ooty:driverAge 17 .
+
+ooty:L-20261212-01 a ooty:HotSemiSolidDish,
+        ooty:Listing ;
+    ooty:publishedBy ooty:K-RUBY-01 ;
+    ooty:remainingQty 0 .
+
+ooty:ORD-101 a ooty:Order ;
+    ooty:amountInr 150.0 ;
+    ooty:deliveredAt "2026-12-14T10:24:00+05:30"^^xsd:dateTime ;
+    ooty:distanceKm 0.97 ;
+    ooty:forListing ooty:L-20261214-01 ;
+    ooty:orderStatus "Delivered" ;
+    ooty:packedInUsed ooty:UnlinedPaperCup ;
+    ooty:pickedUpAt "2026-12-14T10:12:00+05:30"^^xsd:dateTime ;
+    ooty:wasDeliveredBy ooty:EX-01 .
+
+ooty:ORD-102 a ooty:Order ;
+    ooty:amountInr 150.0 ;
+    ooty:distanceKm 1.80 ;
+    ooty:forListing ooty:L-20261214-01 ;
+    ooty:orderStatus "Picked up" ;
+    ooty:pickedUpAt "2026-12-14T10:15:00+05:30"^^xsd:dateTime ;
+    ooty:wasDeliveredBy ooty:EX-01 .
+
+ooty:ORD-103 a ooty:Order ;
+    ooty:amountInr 180.0 ;
+    ooty:distanceKm 0.03 ;
+    ooty:forListing ooty:L-20261214-03 ;
+    ooty:orderStatus "Ready for pickup" .
+
+ooty:ORD-104 a ooty:Order ;
+    ooty:amountInr 170.0 ;
+    ooty:distanceKm 0.22 ;
+    ooty:forListing ooty:L-20261214-04 ;
+    ooty:orderStatus "Ready for pickup" ;
+    ooty:wasDeliveredBy ooty:EX-02 .
+
+ooty:ORD-105 a ooty:Order ;
+    ooty:amountInr 180.0 ;
+    ooty:distanceKm 0.00 ;
+    ooty:forListing ooty:L-20261214-02 ;
+    ooty:orderStatus "Pending" ;
+    ooty:packedInUsed ooty:PaperboardSweetBox .
+
+ooty:ORD-106 a ooty:Order ;
+    ooty:amountInr 300.0 ;
+    ooty:distanceKm 0.46 ;
+    ooty:forListing ooty:L-20261214-03 ;
+    ooty:orderStatus "Delivered" ;
+    ooty:packedInUsed ooty:UnsealedPaperBag ;
+    ooty:pickedUpAt "2026-12-14T10:08:00+05:30"^^xsd:dateTime ;
+    ooty:wasDeliveredBy ooty:EX-02 .
+
+ooty:ORD-107 a ooty:Order ;
+    ooty:amountInr 90.0 ;
+    ooty:distanceKm 0.22 ;
+    ooty:forListing ooty:L-20261214-05 ;
+    ooty:orderStatus "Pending" ;
+    ooty:packedInUsed ooty:KraftZipLockPouch .
+
+ooty:AmbientSweetDish ooty:requiresPackaging ooty:PaperboardSweetBox .
+
+ooty:BagasseBowl350GSM a ooty:CompliantEcoPack .
+
+ooty:DryCondiment ooty:requiresPackaging ooty:KraftZipLockPouch .
+
+ooty:DryCrispySnack ooty:requiresPackaging ooty:HeatSealKraftPouch .
+
+ooty:HeatSealKraftPouch a ooty:CompliantEcoPack .
+
+ooty:K-EMER-01 a ooty:EmeraldKitchen ;
+    ooty:kitchenName "Revathi Kitchen" .
+
+ooty:K-EMER-02 a ooty:EmeraldKitchen ;
+    ooty:kitchenName "Kavitha Kitchen" .
+
+ooty:K-EMER-03 a ooty:EmeraldKitchen ;
+    ooty:kitchenName "Veena Kitchen" .
+
+ooty:K-RUBY-02 a ooty:RubyKitchen ;
+    ooty:kitchenName "Latha Home Kitchen" .
+
+ooty:L-20261214-02 a ooty:AmbientSweetDish,
+        ooty:Listing ;
+    ooty:publishedBy ooty:K-RUBY-02 ;
+    ooty:remainingQty 6 .
+
+ooty:L-20261214-04 a ooty:Listing ;
+    ooty:publishedBy ooty:K-EMER-02 ;
+    ooty:remainingQty 4 .
+
+ooty:L-20261214-05 a ooty:DryCondiment,
+        ooty:Listing ;
+    ooty:publishedBy ooty:K-EMER-03 ;
+    ooty:remainingQty 12 .
+
+ooty:UnlinedPaperCup a ooty:ProhibitedPack .
+
+ooty:UnsealedPaperBag a ooty:ProhibitedPack .
+
+ooty:EX-01 a ooty:ApprovedExecutive ;
+    ooty:driverAge 24 .
+
+ooty:EX-02 a ooty:ApprovedExecutive ;
+    ooty:driverAge 29 .
+
+ooty:HotSemiSolidDish ooty:requiresPackaging ooty:BagasseBowl350GSM .
+
+ooty:K-RUBY-01 a ooty:RubyKitchen ;
+    ooty:kitchenName "Pongal Paati Kitchen" .
+
+ooty:KraftZipLockPouch a ooty:CompliantEcoPack .
+
+ooty:L-20261214-01 a ooty:HotSemiSolidDish,
+        ooty:Listing ;
+    ooty:publishedBy ooty:K-RUBY-01 ;
+    ooty:remainingQty 2 .
+
+ooty:L-20261214-03 a ooty:DryCrispySnack,
+        ooty:Listing ;
+    ooty:publishedBy ooty:K-EMER-01 ;
+    ooty:remainingQty 5 .
+
+ooty:PaperboardSweetBox a ooty:CompliantEcoPack .
+

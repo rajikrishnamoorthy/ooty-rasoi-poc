@@ -1,0 +1,47 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix ooty: <https://ooty-rasoi.example.org/ontology#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Rule 1: Catch incomplete mobile syncs (Flags ORD-106 where deliveredAt is NULL)
+ooty:DeliveredOrderIntegrityShape a sh:NodeShape ;
+    sh:targetClass ooty:Order ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Integrity Violation: Order marked 'Delivered' is missing ooty:deliveredAt, ooty:pickedUpAt, or ooty:wasDeliveredBy." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this ooty:orderStatus "Delivered" .
+                FILTER (
+                    NOT EXISTS { $this ooty:deliveredAt ?dt } ||
+                    NOT EXISTS { $this ooty:pickedUpAt ?pt } ||
+                    NOT EXISTS { $this ooty:wasDeliveredBy ?ex }
+                )
+            }
+        """ ;
+    ] .
+
+# Rule 2: Enforce Eco-Packaging Policy (Flags ORD-101 UnlinedPaperCup & ORD-106 UnsealedPaperBag)
+ooty:EcoPackagingComplianceShape a sh:NodeShape ;
+    sh:targetClass ooty:Order ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Eco-Packaging Violation: Order was not packed in the mandatory eco-pack required for its food variety." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this ooty:forListing ?listing ;
+                      ooty:packedInUsed ?usedPack .
+                ?listing a ?dishClass .
+                ?dishClass ooty:requiresPackaging ?requiredPack .
+                FILTER (?usedPack != ?requiredPack)
+            }
+        """ ;
+    ] .
+
+# Rule 3: Enforce 5.0 km delivery radius
+ooty:DeliveryRadiusShape a sh:NodeShape ;
+    sh:targetClass ooty:Order ;
+    sh:property [
+        sh:path ooty:distanceKm ;
+        sh:maxInclusive 5.0 ;
+        sh:message "Delivery address exceeds the 5.0 km maximum radius." ;
+    ] .
