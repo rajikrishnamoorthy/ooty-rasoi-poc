@@ -1,0 +1,20 @@
+@prefix ooty: <https://ooty-rasoi.example.org/ontology#> .
+
+# Packaging policy restated from the Emerald & Ruby Kitchen SOP, Section 2.
+# One mandated pack per food-variety class.
+
+ooty:HotSemiSolidDish ooty:requiresPackaging ooty:BagasseBowl350GSM .   # SOP Sec 2.1
+ooty:ColdLiquidDish   ooty:requiresPackaging ooty:PLAColdCup .          # SOP Sec 2.3
+ooty:DryCrispySnack   ooty:requiresPackaging ooty:HeatSealKraftPouch .  # SOP Sec 2.4
+ooty:AmbientSweetDish ooty:requiresPackaging ooty:PaperboardSweetBox .  # SOP Sec 2.5
+ooty:DryCondiment     ooty:requiresPackaging ooty:KraftZipLockPouch .   # SOP Sec 2.6
+
+ooty:BagasseBowl350GSM  a ooty:CompliantEcoPack .
+ooty:PLAColdCup         a ooty:CompliantEcoPack .
+ooty:HeatSealKraftPouch a ooty:CompliantEcoPack .
+ooty:PaperboardSweetBox a ooty:CompliantEcoPack .
+ooty:KraftZipLockPouch  a ooty:CompliantEcoPack .
+
+ooty:UnlinedPaperCup       a ooty:ProhibitedPack .
+ooty:UnsealedPaperBag      a ooty:ProhibitedPack .
+ooty:OtherNonCompliantPack a ooty:ProhibitedPack .

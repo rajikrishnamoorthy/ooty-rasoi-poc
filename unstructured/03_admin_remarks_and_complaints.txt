@@ -1,0 +1,21 @@
+=== APP CHECKOUT DELIVERY INSTRUCTIONS (EXPORTED 2026-12-14 10:35 IST) ===
+- Customer: Anita's Sister (Deepa) | Address: House 14, Elk Hill Road
+  Note: Main gate doorbell is broken—do NOT wait at the bell. Call +91-98430-55014 or knock loudly on the blue side gate.
+- Customer: Karthik | Address: House 60, Fern Hill
+  Note: House number is 60 (steep driveway—park two-wheeler at bottom gate).
+- Customer: Ramesh | Address: Flat 3B, Ruby Towers
+  Note: Ruby security gate requires rider sign-in after 10:00 AM. Leave box on wooden shoe rack outside Flat 3B if no answer.
+
+=== CONSUMER PACKAGING COMPLAINTS ===
+- Ticket #CMP-01 (Submitted 10:30 AM) | Customer: Deepa (House 14, Elk Hill Road) | Dish: Sweet Pongal (2 cups)
+  Category: Leakage / Spillage
+  Customer Statement: "Sweet pongal leaked everywhere inside the delivery bag! It was packed in a thin, unlined paper tea cup that went soft from the hot ghee."
+- Ticket #CMP-02 (Submitted 10:33 AM) | Customer: Suresh (House 8, Charring Cross) | Dish: Murukku (5 packets)
+  Category: Soggy / Wrong Pack Type
+  Customer Statement: "Murukku arrived chewy and damp from the morning mist—it was packed in open-folded brown paper bags instead of a sealed pouch."
+
+=== MANI ANNA ADMIN SCREEN REMARKS ===
+- Rider Applicant: Arjun (Age 19) -> Status: Pending. Need to inspect original two-wheeler RC book in person before approving. Cannot take trips yet.
+- Rider Applicant: Vikram (Age 17) -> Status: Rejected. Under minimum age of 18 and holds only a learner's permit.
+- Out-of-Zone Inquiry: Meera (Coonoor Rd Outskirts) -> Blocked automatically by 5 km boundary check (~7.3 km from both communities).
+- Field Sync Alert (10:32 AM): Senthil picked up Suresh's 5 murukku packets at 10:08 AM. App shows Delivered, but delivery timestamp is blank because Senthil's phone lost mobile signal near Charring Cross. Do NOT treat as confirmed delivery until Senthil calls back!

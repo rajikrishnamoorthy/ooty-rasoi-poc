@@ -1,0 +1,72 @@
+@prefix ooty: <https://ooty-rasoi.example.org/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ooty-rasoi.example.org/ontology> a owl:Ontology ;
+    rdfs:label "ooty-rasoi Community Kitchen & Eco-Packaging Ontology"@en .
+
+### Kitchen & Executive Hierarchy ###
+ooty:Kitchen a owl:Class .
+ooty:RubyKitchen a owl:Class ; rdfs:subClassOf ooty:Kitchen .
+ooty:EmeraldKitchen a owl:Class ; rdfs:subClassOf ooty:Kitchen .
+
+ooty:DeliveryExecutive a owl:Class .
+ooty:ApprovedExecutive a owl:Class ;
+    rdfs:subClassOf ooty:DeliveryExecutive ;
+    owl:disjointWith ooty:RejectedExecutive .
+ooty:RejectedExecutive a owl:Class ; rdfs:subClassOf ooty:DeliveryExecutive .
+
+### Food Varieties & Eco-Packaging Taxonomy ###
+ooty:Listing a owl:Class .
+ooty:HotSemiSolidDish a owl:Class ; rdfs:subClassOf ooty:Listing .
+ooty:ColdLiquidDish   a owl:Class ; rdfs:subClassOf ooty:Listing .
+ooty:DryCrispySnack   a owl:Class ; rdfs:subClassOf ooty:Listing .
+ooty:AmbientSweetDish a owl:Class ; rdfs:subClassOf ooty:Listing .
+ooty:DryCondiment     a owl:Class ; rdfs:subClassOf ooty:Listing .
+
+ooty:EcoPackType a owl:Class .
+ooty:CompliantEcoPack a owl:Class ; rdfs:subClassOf ooty:EcoPackType .
+ooty:ProhibitedPack   a owl:Class ;
+    rdfs:subClassOf ooty:EcoPackType ;
+    owl:disjointWith ooty:CompliantEcoPack .
+
+### Allergens, Orders, Complaints & Notes ###
+ooty:Allergen a owl:Class .
+ooty:TreeNutAllergen a owl:Class ; rdfs:subClassOf ooty:Allergen .
+ooty:PeanutAllergen  a owl:Class ; rdfs:subClassOf ooty:Allergen .
+ooty:GlutenAllergen  a owl:Class ; rdfs:subClassOf ooty:Allergen .
+
+ooty:Order a owl:Class .
+ooty:PackagingComplaint a owl:Class .
+ooty:DoorstepNote a owl:Class .
+
+### Object Properties & OWL Inverses ###
+ooty:publishes a owl:ObjectProperty ; rdfs:domain ooty:Kitchen ; rdfs:range ooty:Listing .
+ooty:publishedBy a owl:ObjectProperty ; owl:inverseOf ooty:publishes .
+
+ooty:fulfillsOrder a owl:ObjectProperty ; rdfs:domain ooty:Listing ; rdfs:range ooty:Order .
+ooty:forListing a owl:ObjectProperty ; owl:inverseOf ooty:fulfillsOrder .
+
+ooty:delivered a owl:ObjectProperty ; rdfs:domain ooty:ApprovedExecutive ; rdfs:range ooty:Order .
+ooty:wasDeliveredBy a owl:ObjectProperty ; owl:inverseOf ooty:delivered .
+
+ooty:requiresPackaging a owl:ObjectProperty ; rdfs:domain ooty:Listing ; rdfs:range ooty:CompliantEcoPack .
+ooty:packedInUsed a owl:ObjectProperty ; rdfs:domain ooty:Order ; rdfs:range ooty:EcoPackType .
+ooty:containsAllergen a owl:ObjectProperty ; rdfs:domain ooty:Listing ; rdfs:range ooty:Allergen .
+ooty:hasComplaint a owl:ObjectProperty ; rdfs:domain ooty:Order ; rdfs:range ooty:PackagingComplaint .
+ooty:hasDoorstepNote a owl:ObjectProperty ; rdfs:domain ooty:Order ; rdfs:range ooty:DoorstepNote .
+
+### Datatype Properties ###
+ooty:kitchenName     a owl:DatatypeProperty ; rdfs:range xsd:string .
+ooty:priorStrikes    a owl:DatatypeProperty ; rdfs:range xsd:integer .
+ooty:remainingQty    a owl:DatatypeProperty ; rdfs:range xsd:integer .
+ooty:amountInr       a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+ooty:orderStatus     a owl:DatatypeProperty ; rdfs:range xsd:string .
+ooty:pickedUpAt      a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+ooty:deliveredAt     a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+ooty:driverAge       a owl:DatatypeProperty ; rdfs:range xsd:integer .
+ooty:distanceKm      a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+ooty:licensedScope   a owl:DatatypeProperty ; rdfs:range xsd:string .
+ooty:noteText        a owl:DatatypeProperty ; rdfs:range xsd:string .

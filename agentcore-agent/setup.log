@@ -1,0 +1,259 @@
+Region: us-east-1
+
+=== 1/5 Aurora PostgreSQL (takes about 10-15 minutes the first time) ===
+Cluster: arn:aws:rds:us-east-1:000475613907:cluster:ooty-rasoi-cluster
+Loaded 8 SQL statements from 01_schema_and_seed.sql.
+Read-only user works: 7 orders visible.
+
+=== 2/5 S3 bucket with the unstructured files ===
+Uploaded 02_whatsapp_export.txt
+Uploaded 03_admin_remarks_and_complaints.txt
+Uploaded Emerald_Ruby_Kitchen_SOP.pdf
+Uploaded Kitchen_FSSAI_Certificates.pdf
+
+=== 3/5 S3 vector bucket and index ===
+Index: arn:aws:s3vectors:us-east-1:000475613907:bucket/ooty-rasoi-vectors-000475613907/index/ooty-rasoi-index
+
+=== 4/5 Bedrock Knowledge Base ===
+Knowledge base: YUC3ALLDHS
+Sync COMPLETE {"numberOfDocumentsScanned": 4, "numberOfMetadataDocumentsScanned": 0, "numberOfNewDocumentsIndexed": 4, "numberOfModifiedDocumentsIndexed": 0, "numberOfMetadataDocumentsModified": 0, "numberOfDocumentsDeleted": 0, "numberOfDocumentsFailed": 0, "numberOfDocumentsSkipped": 0}
+
+=== 5/5 Agent on AgentCore Runtime ===
+$ agentcore configure --entrypoint agent.py --name ooty_rasoi_agent --requirements-file requirements.txt --region us-east-1 --non-interactive --disable-memory
+
+DEPRECATED: Bedrock AgentCore Starter 
+Toolkit.
+   Please use the AgentCore CLI 
+(@aws/agentcore) to create, develop, 
+and deploy agents on Amazon Bedrock 
+AgentCore.
+
+   When ready to switch, uninstall the 
+Starter Toolkit: pip uninstall 
+bedrock-agentcore-starter-toolkit
+   To install the AgentCore CLI: npm 
+install -g @aws/agentcore
+   Start a new CLI project outside your
+toolkit project: agentcore create
+   Set 
+AGENTCORE_SUPPRESS_RECOMMENDATION=1 to 
+silence this warning.
+
+Configuring Bedrock AgentCore...
+✓ Using requirements file: 
+requirements.txt
+
+🚀 Deployment Configuration
+✓ Using: Direct Code Deploy 
+(python3.13)
+✓ Will auto-create execution role
+✓ Will auto-create S3 bucket
+✓ Using default IAM authorization
+✓ Using default request header 
+configuration
+Configuring BedrockAgentCore agent: ooty_rasoi_agent
+Memory disabled
+Network mode: PUBLIC
+Setting 'ooty_rasoi_agent' as default agent
+╭─────── Configuration Success ───────╮
+│ Agent Details                       │
+│ Agent Name: ooty_rasoi_agent        │
+│ Deployment: direct_code_deploy      │
+│ Region: us-east-1                   │
+│ Account: 000475613907               │
+│ Runtime: python3.13                 │
+│                                     │
+│ Configuration                       │
+│ Execution Role: Auto-create         │
+│ Network Mode: Public                │
+│ S3 Bucket: Auto-create              │
+│ Authorization: IAM (default)        │
+│                                     │
+│                                     │
+│ Memory: Disabled                    │
+│                                     │
+│                                     │
+│ 📄 Config saved to:                 │
+│ /Users/a467763/Documents/RajiK/AI/A │
+│ WS/amazonia-stories/meenu-ontology/ │
+│ ooty-rasoi-poc/agentcore-agent/.bed │
+│ rock_agentcore.yaml                 │
+│                                     │
+│ Next Steps:                         │
+│ agentcore deploy                    │
+╰─────────────────────────────────────╯
+
+DEPRECATED: Bedrock AgentCore Starter 
+Toolkit.
+   Please use the AgentCore CLI 
+(@aws/agentcore) to create, develop, 
+and deploy agents on Amazon Bedrock 
+AgentCore.
+
+   When ready to switch, uninstall the 
+Starter Toolkit: pip uninstall 
+bedrock-agentcore-starter-toolkit
+   To install the AgentCore CLI: npm 
+install -g @aws/agentcore
+   Start a new CLI project outside your
+toolkit project: agentcore create
+   Set 
+AGENTCORE_SUPPRESS_RECOMMENDATION=1 to 
+silence this warning.
+
+$ agentcore launch --env DB_CLUSTER_ARN=arn:aws:rds:us-east-1:000475613907:cluster:ooty-rasoi-cluster --env DB_SECRET_ARN=arn:aws:secretsmanager:us-east-1:000475613907:secret:ooty-rasoi/agent-read-only-Yjjzrg --env DB_NAME=ootyrasoi --env KNOWLEDGE_BASE_ID=YUC3ALLDHS --env APP_REGION=us-east-1
+
+DEPRECATED: Bedrock AgentCore Starter 
+Toolkit.
+   Please use the AgentCore CLI 
+(@aws/agentcore) to create, develop, 
+and deploy agents on Amazon Bedrock 
+AgentCore.
+
+   When ready to switch, uninstall the 
+Starter Toolkit: pip uninstall 
+bedrock-agentcore-starter-toolkit
+   To install the AgentCore CLI: npm 
+install -g @aws/agentcore
+   Start a new CLI project outside your
+toolkit project: agentcore create
+   Set 
+AGENTCORE_SUPPRESS_RECOMMENDATION=1 to 
+silence this warning.
+
+🚀 Launching Bedrock AgentCore (cloud 
+mode - RECOMMENDED)...
+   • Deploy Python code directly to 
+runtime
+   • No Docker required (DEFAULT 
+behavior)
+   • Production-ready deployment
+
+💡 Deployment options:
+   • agentcore deploy                → 
+Cloud (current)
+   • agentcore deploy --local        → 
+Local development
+
+Launching with direct_code_deploy deployment for agent 'ooty_rasoi_agent'
+Memory disabled - skipping memory creation
+Ensuring execution role...
+Getting or creating execution role for agent: ooty_rasoi_agent
+Using AWS region: us-east-1, account ID: 000475613907
+Role name: AmazonBedrockAgentCoreSDKRuntime-us-east-1-b27fa05664
+Role doesn't exist, creating new execution role: AmazonBedrockAgentCoreSDKRuntime-us-east-1-b27fa05664
+Starting execution role creation process for agent: ooty_rasoi_agent
+✓ Role creating: AmazonBedrockAgentCoreSDKRuntime-us-east-1-b27fa05664
+Creating IAM role: AmazonBedrockAgentCoreSDKRuntime-us-east-1-b27fa05664
+✓ Role created: arn:aws:iam::000475613907:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-b27fa05664
+✓ Execution policy attached: BedrockAgentCoreRuntimeExecutionPolicy-ooty_rasoi_agent
+Role creation complete and ready for use with Bedrock AgentCore
+Execution role available: arn:aws:iam::000475613907:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-b27fa05664
+Using entrypoint: agent.py (relative to /Users/a467763/Documents/RajiK/AI/AWS/amazonia-stories/meenu-ontology/ooty-rasoi-poc/agentcore-agent)
+Creating deployment package...
+📦 No cached dependencies found, will build
+Building dependencies (this may take a minute)...
+Building dependencies for Linux ARM64 Runtime (manylinux2014_aarch64)
+Installing dependencies with uv for aarch64-manylinux2014 (cross-compiling for Linux ARM64)...
+✓ Dependencies installed with uv
+Fixed hardcoded shebangs in 12 bin/ script(s)
+Creating dependencies.zip...
+✓ Dependencies cached
+Packaging source code...
+Creating deployment package...
+✓ Deployment package ready: 30.34 MB
+Getting or creating S3 bucket for agent: ooty_rasoi_agent
+S3 bucket available: s3://bedrock-agentcore-codebuild-sources-000475613907-us-east-1
+Uploading deployment package to S3...
+Uploading to s3://bedrock-agentcore-codebuild-sources-000475613907-us-east-1/ooty_rasoi_agent/deployment.zip...
+✓ Deployment package uploaded: s3://bedrock-agentcore-codebuild-sources-000475613907-us-east-1/ooty_rasoi_agent/deployment.zip
+Deploying to Bedrock AgentCore Runtime...
+✅ Agent created/updated: arn:aws:bedrock-agentcore:us-east-1:000475613907:runtime/ooty_rasoi_agent-4i47xLGSRr
+Waiting for agent endpoint to be ready...
+Enabling observability...
+CloudWatch Logs resource policy already configured
+X-Ray trace destination already configured
+X-Ray trace segment destination is ACTIVE
+X-Ray indexing rule already configured
+Transaction Search already fully configured
+ObservabilityDeliveryManager initialized for region: us-east-1, account: 000475613907
+✅ Logs auto-created by AWS for runtime/ooty_rasoi_agent-4i47xLGSRr
+✅ Traces delivery enabled for runtime/ooty_rasoi_agent-4i47xLGSRr
+Observability enabled for runtime/ooty_rasoi_agent-4i47xLGSRr - logs: True, traces: True
+✅ X-Ray traces delivery enabled for agent ooty_rasoi_agent-4i47xLGSRr
+🔍 GenAI Observability Dashboard: https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#gen-ai-observability/agent-core
+✅ Deployment completed successfully - Agent: arn:aws:bedrock-agentcore:us-east-1:000475613907:runtime/ooty_rasoi_agent-4i47xLGSRr
+✅ Reusing existing S3 bucket: bedrock-agentcore-codebuild-sources-000475613907-us-east-1
+╭──────── Deployment Success ─────────╮
+│ Agent Details:                      │
+│ Agent Name: ooty_rasoi_agent        │
+│ Agent ARN:                          │
+│ arn:aws:bedrock-agentcore:us-east-1 │
+│ :000475613907:runtime/ooty_rasoi_ag │
+│ ent-4i47xLGSRr                      │
+│ Deployment Type: Direct Code Deploy │
+│                                     │
+│ 📦 Code package deployed to Bedrock │
+│ AgentCore                           │
+│                                     │
+│ Next Steps:                         │
+│    agentcore status                 │
+│    agentcore invoke '{"prompt":     │
+│ "Hello"}'                           │
+│                                     │
+│ 📋 CloudWatch Logs:                 │
+│    /aws/bedrock-agentcore/runtimes/ │
+│ ooty_rasoi_agent-4i47xLGSRr-DEFAULT │
+│  --log-stream-name-prefix           │
+│ "2026/12/13/[runtime-logs"          │
+│    /aws/bedrock-agentcore/runtimes/ │
+│ ooty_rasoi_agent-4i47xLGSRr-DEFAULT │
+│  --log-stream-names "otel-rt-logs"  │
+│                                     │
+│ 🔍 GenAI Observability Dashboard:   │
+│    https://console.aws.amazon.com/c │
+│ loudwatch/home?region=us-east-1#gen │
+│ -ai-observability/agent-core        │
+│                                     │
+│ ⏱️  Note: Observability data may    │
+│ take up to 10 minutes to appear     │
+│ after first launch                  │
+│                                     │
+│ 💡 Tail logs with:                  │
+│    aws logs tail                    │
+│ /aws/bedrock-agentcore/runtimes/oot │
+│ y_rasoi_agent-4i47xLGSRr-DEFAULT    │
+│ --log-stream-name-prefix            │
+│ "2026/12/13/[runtime-logs" --follow │
+│    aws logs tail                    │
+│ /aws/bedrock-agentcore/runtimes/oot │
+│ y_rasoi_agent-4i47xLGSRr-DEFAULT    │
+│ --log-stream-name-prefix            │
+│ "2026/12/13/[runtime-logs" --since  │
+│ 1h                                  │
+╰─────────────────────────────────────╯
+
+DEPRECATED: Bedrock AgentCore Starter 
+Toolkit.
+   Please use the AgentCore CLI 
+(@aws/agentcore) to create, develop, 
+and deploy agents on Amazon Bedrock 
+AgentCore.
+
+   When ready to switch, uninstall the 
+Starter Toolkit: pip uninstall 
+bedrock-agentcore-starter-toolkit
+   To install the AgentCore CLI: npm 
+install -g @aws/agentcore
+   Start a new CLI project outside your
+toolkit project: agentcore create
+   Set 
+AGENTCORE_SUPPRESS_RECOMMENDATION=1 to 
+silence this warning.
+
+Tool permissions attached to AmazonBedrockAgentCoreSDKRuntime-us-east-1-b27fa05664
+
+=== Done ===
+Test it with:
+  agentcore invoke '{"prompt": "Which orders are delivered, and were there any complaints about them?"}'
+Delete everything later with:  python teardown.py

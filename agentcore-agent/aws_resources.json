@@ -1,0 +1,19 @@
+{
+  "cluster_id": "ooty-rasoi-cluster",
+  "instance_id": "ooty-rasoi-instance",
+  "cluster_arn": "arn:aws:rds:us-east-1:000475613907:cluster:ooty-rasoi-cluster",
+  "master_secret_arn": "arn:aws:secretsmanager:us-east-1:000475613907:secret:rds!cluster-dc411ba7-26dc-479a-bb6a-a91bdb8529dc-me8nLr",
+  "agent_secret_arn": "arn:aws:secretsmanager:us-east-1:000475613907:secret:ooty-rasoi/agent-read-only-Yjjzrg",
+  "docs_bucket": "ooty-rasoi-docs-000475613907-us-east-1",
+  "account": "000475613907",
+  "vector_bucket": "ooty-rasoi-vectors-000475613907",
+  "vector_index": "ooty-rasoi-index",
+  "vector_index_arn": "arn:aws:s3vectors:us-east-1:000475613907:bucket/ooty-rasoi-vectors-000475613907/index/ooty-rasoi-index",
+  "kb_role_name": "ooty-rasoi-kb-role",
+  "kb_role_arn": "arn:aws:iam::000475613907:role/ooty-rasoi-kb-role",
+  "kb_id": "YUC3ALLDHS",
+  "kb_arn": "arn:aws:bedrock:us-east-1:000475613907:knowledge-base/YUC3ALLDHS",
+  "data_source_id": "XGFRWNZWJY",
+  "agent_role_name": "AmazonBedrockAgentCoreSDKRuntime-us-east-1-b27fa05664",
+  "kg_agent_role_name": "AmazonBedrockAgentCoreSDKRuntime-us-east-1-76cabec795"
+}
